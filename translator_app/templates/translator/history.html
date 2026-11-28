@@ -1,0 +1,89 @@
+{% extends "translator/base.html" %}
+
+{% block title %}SignBridge | Translation History{% endblock %}
+
+{% block content %}
+<div class="page-header history-header-row">
+    <div>
+        <h1 class="page-title">Translation History</h1>
+        <p class="page-subtitle">Your personalized timeline of sign-to-text and text-to-sign translations.</p>
+    </div>
+    {% if records %}
+    <div>
+        <a href="{% url 'translator_app:api_clear_all_history' %}" onclick="return confirm('Are you sure you want to clear your entire translation history?');" class="btn-secondary btn-danger-hover">
+            🗑️ Clear All History
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Stats Overview -->
+<div class="history-stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_count }}</div>
+        <div class="stat-label">Total Translations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ text_count }}</div>
+        <div class="stat-label">Sign → Text Gestures</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ sign_count }}</div>
+        <div class="stat-label">Text → Sign Conversions</div>
+    </div>
+</div>
+
+<!-- History Timeline / List -->
+<div class="history-records-container">
+    {% if records %}
+        <div class="records-list">
+            {% for item in records %}
+            <div class="record-card">
+                <div class="record-top">
+                    <div class="record-meta">
+                        {% if item.mode == 'text_to_sign' %}
+                        <span class="badge-mode mode-sign">✍️ Text → Sign</span>
+                        {% else %}
+                        <span class="badge-mode mode-text">📹 Sign → Text</span>
+                        {% endif %}
+                        <span class="record-date">{{ item.created_at|date:"M d, Y • H:i" }}</span>
+                        <span class="record-chars">{{ item.character_count }} chars</span>
+                    </div>
+
+                    <div class="record-actions">
+                        {% if item.mode == 'text_to_sign' %}
+                        <a href="{% url 'translator_app:translate_into_sign' %}?text={{ item.content|urlencode }}" class="btn-record-action">
+                            View Signs &rarr;
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'translator_app:api_delete_history' item.id %}" onclick="return confirm('Delete this translation item?');" class="btn-record-delete" title="Delete record">
+                            ✕
+                        </a>
+                    </div>
+                </div>
+
+                <div class="record-body">
+                    <div class="record-content-box">{{ item.content }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-history-card">
+            <div class="empty-icon">📜</div>
+            <h2 class="empty-title">No Translation History Yet</h2>
+            <p class="empty-desc">
+                Your translation history will automatically save here as you use the application.
+            </p>
+            <div class="empty-actions">
+                <a href="{% url 'translator_app:translate_into_text' %}" class="btn-primary">
+                    Start Sign → Text &rarr;
+                </a>
+                <a href="{% url 'translator_app:translate_into_sign' %}" class="btn-secondary">
+                    Start Text → Sign &rarr;
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "translator/base.html" %}
+
+{% block title %}SignBridge | Translate into Sign{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Translate English into Sign Language</h1>
+    <p class="page-subtitle">Type English words or sentences below to generate official ASL alphabet hand sign sequences.</p>
+</div>
+
+<!-- Input Form & Presets -->
+<div class="card-panel">
+    <label for="textInput" class="input-label">Enter English Text:</label>
+    <div class="input-row">
+        <input type="text" id="textInput" class="text-input" placeholder="Type letters or words (e.g. HELLO WORLD)..." value="{{ initial_text }}" maxlength="60">
+        <button id="btnTranslate" class="btn-primary">Generate Signs</button>
+    </div>
+
+    <div class="preset-row">
+        <span class="preset-label">Quick Presets:</span>
+        <button class="preset-btn" data-text="HELLO">HELLO</button>
+        <button class="preset-btn" data-text="PEACE">PEACE</button>
+        <button class="preset-btn" data-text="SIGN">SIGN</button>
+        <button class="preset-btn" data-text="ASL">ASL</button>
+        <button class="preset-btn" data-text="WELCOME">WELCOME</button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div id="resultsArea" class="results-container">
+    <div class="results-header">
+        <h2 id="sequenceTitle" class="section-title">Sign Language Sequence</h2>
+        <span id="charCountBadge" class="badge-count">0 characters</span>
+    </div>
+
+    <!-- Responsive Card Grid -->
+    <div id="cardsGrid" class="cards-grid">
+        <!-- Rendered via JS -->
+    </div>
+
+    <!-- Composite Filmstrip Banner -->
+    <div class="strip-section">
+        <div class="strip-header">
+            <h3 class="strip-title">Composite Sign Filmstrip</h3>
+            <a id="btnDownloadStrip" href="#" download="asl_signs.png" class="btn-secondary" style="display: none;">
+                📥 Download Filmstrip (PNG)
+            </a>
+        </div>
+        <div id="stripPreviewContainer" class="strip-preview-box">
+            <img id="stripImage" src="" alt="Sign Language Filmstrip" style="display: none; max-width: 100%; height: auto;">
+            <div id="stripPlaceholder" class="placeholder-text">Type words above to generate the sign filmstrip.</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/text_to_sign.js"></script>
+{% endblock %}

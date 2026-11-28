@@ -1,0 +1,60 @@
+{% extends "translator/base.html" %}
+
+{% block title %}SignBridge | Register{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <span class="auth-icon">✨</span>
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join SignBridge for offline sign language translation & conversation exports.</p>
+        </div>
+
+        <form method="POST" action="{% url 'translator_app:register' %}" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username" class="form-label">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                <div class="field-error">{{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_email" class="form-label">Email Address (Optional)</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <div class="field-error">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password" class="form-label">Password</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                <div class="field-error">{{ form.password.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_confirm_password" class="form-label">Confirm Password</label>
+                {{ form.confirm_password }}
+                {% if form.confirm_password.errors %}
+                <div class="field-error">{{ form.confirm_password.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+                Register & Get Started &rarr;
+            </button>
+        </form>
+
+        <div class="auth-footer-links">
+            Already have an account? 
+            <a href="{% url 'translator_app:login' %}" class="auth-link">Sign In</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

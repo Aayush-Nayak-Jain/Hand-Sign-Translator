@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SignBridge | Sign Language Translator{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <!-- Persistent Navigation Header -->
+        <header class="app-header">
+            <div class="header-inner">
+                <a href="{% url 'translator_app:hero' %}" class="brand-group">
+                    <span class="brand-icon">🤟</span>
+                    <div>
+                        <div class="brand-name">
+                            SignBridge
+                        </div>
+                        <div class="brand-sub">Sign Language Translation Platform</div>
+                    </div>
+                </a>
+
+                <nav class="nav-buttons" aria-label="Page Navigation">
+                    <a href="{% url 'translator_app:hero' %}"
+                        class="nav-btn {% if active_tab == 'hero' %}active{% endif %}">
+                        Home
+                    </a>
+                    <a href="{% url 'translator_app:translate_into_sign' %}"
+                        class="nav-btn {% if active_tab == 'sign' %}active{% endif %}">
+                        Translate into Sign
+                    </a>
+                    <a href="{% url 'translator_app:translate_into_text' %}"
+                        class="nav-btn {% if active_tab == 'text' %}active{% endif %}">
+                        Translate into Text
+                    </a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'translator_app:history' %}"
+                        class="nav-btn {% if active_tab == 'history' %}active{% endif %}">
+                        📜 History
+                    </a>
+                    {% endif %}
+                </nav>
+
+                <!-- User Authentication Profile & Buttons -->
+                <div class="header-auth-section">
+                    {% if user.is_authenticated %}
+                    <div class="user-profile-badge">
+                        <span class="user-name">👤 {{ user.username }}</span>
+                        <a href="{% url 'translator_app:logout' %}" class="btn-auth-logout">Log Out</a>
+                    </div>
+                    {% else %}
+                    <div class="auth-btn-group">
+                        <a href="{% url 'translator_app:login' %}"
+                            class="btn-auth-login {% if active_tab == 'login' %}active{% endif %}">Log In</a>
+                        <a href="{% url 'translator_app:register' %}"
+                            class="btn-auth-signup {% if active_tab == 'register' %}active{% endif %}">Sign Up</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="flash-alert {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Main Content Area -->
+        <main class="main-container">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Persistent Tagline Footer -->
+        <footer class="app-footer">
+            <div class="footer-inner">
+                <div class="footer-tagline">
+                    Bridging communication barriers through offline computer vision and deep learning.
+                </div>
+                <div class="footer-meta">
+                    MediaPipe HandLandmarker (21 3D Joint Points) &bull; TensorFlow 2.21 Deep Classifier &bull;
+                    Real-Time ASL Alphabet (A–Z) &bull; Django 5.2 Architecture
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

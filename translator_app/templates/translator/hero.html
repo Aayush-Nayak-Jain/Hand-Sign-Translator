@@ -1,0 +1,151 @@
+{% extends "translator/base.html" %}
+
+{% block title %}SignBridge | Overview & User Guide{% endblock %}
+
+{% block content %}
+<!-- Top Banner -->
+<section class="hero-banner">
+    <div class="banner-badge">Accessible AI Platform</div>
+    <h1 class="hero-title">Real-Time Sign Language Translation</h1>
+    <p class="hero-subtitle">
+        An accessible, fully offline communication platform that translates American Sign Language (ASL) alphabet gestures into readable text and converts typed English sentences back into sequential sign language imagery.
+    </p>
+    <div class="stat-pills-row">
+        <span class="stat-pill">✓ 26 Static ASL Letters (A–Z)</span>
+        <span class="stat-pill">✓ 21 3D Hand Landmarks Tracked</span>
+        <span class="stat-pill">✓ Completely Offline & Private</span>
+        <span class="stat-pill">✓ Temporal Smoothing & Confidence Filter</span>
+        <span class="stat-pill">✓ Sub-30ms Real-Time Latency</span>
+    </div>
+</section>
+
+<!-- Project Background & Motivation Section -->
+<section class="content-section">
+    <div class="background-card">
+        <div class="background-content">
+            <span class="section-badge">Project Background & Purpose</span>
+            <h2 class="background-heading">Bridging the Communication Divide</h2>
+            <p class="background-text">
+                Globally, over 70 million individuals rely on sign language as their primary means of communication. However, the vast majority of society does not understand sign language, creating daily barriers in healthcare, education, emergency response, and everyday social interaction.
+            </p>
+            <p class="background-text">
+                Traditional communication solutions often require specialized hardware (such as sensory data gloves), expensive dedicated interpreters, or cloud connectivity that introduces latency and privacy risks. <strong>SignBridge</strong> addresses these fundamental challenges by running lightweight computer vision (MediaPipe) and deep learning models (TensorFlow) <em>completely offline</em> on standard consumer hardware, providing instantaneous two-way translation between spoken/written text and American Sign Language (ASL).
+            </p>
+        </div>
+        <div class="background-highlights">
+            <div class="highlight-item">
+                <span class="highlight-icon">🌍</span>
+                <div>
+                    <strong>70M+ People</strong>
+                    <div class="highlight-sub">Rely on sign language globally</div>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-icon">🔒</span>
+                <div>
+                    <strong>100% Offline</strong>
+                    <div class="highlight-sub">Privacy-first local processing</div>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-icon">⚡</span>
+                <div>
+                    <strong>Zero Hardware Barrier</strong>
+                    <div class="highlight-sub">Runs on any standard webcam</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How to Use Step-by-Step Guide -->
+<section class="content-section">
+    <div class="section-header">
+        <h2 class="section-title">How to Use the Application</h2>
+        <p class="section-desc">Follow these four simple steps to communicate seamlessly using sign language translation.</p>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="step-title">Select Mode</h3>
+            <p class="step-text">
+                Choose <strong>Translate into Sign</strong> to spell English text in sign cards, or <strong>Translate into Text</strong> for live webcam gesture recognition.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="step-title">Position Hand</h3>
+            <p class="step-text">
+                In webcam mode, position your hand 1.5 to 3 feet from the camera under balanced lighting with fingers clearly visible in the preview.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="step-title">Perform Sign</h3>
+            <p class="step-text">
+                Hold an ASL alphabet sign steadily. The neural network detects 21 joints, applies confidence filtering, and commits the letter after ~0.5 seconds.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 class="step-title">Manage Sentence</h3>
+            <p class="step-text">
+                Use on-screen controls or keyboard shortcuts to insert spaces, delete mistakes, clear text, or export your full translated conversation transcript.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Launch Cards -->
+<section class="content-section">
+    <div class="section-header">
+        <h2 class="section-title">Quick Launch</h2>
+        <p class="section-desc">Jump straight into either translation workflow.</p>
+    </div>
+
+    <div class="cta-grid">
+        <div class="cta-card">
+            <div class="cta-icon">✍️</div>
+            <h3 class="cta-title">Translate into Sign Language</h3>
+            <p class="cta-desc">
+                Type English sentences to generate sequential American Sign Language alphabet cards and exportable composite visual filmstrips.
+            </p>
+            <a href="{% url 'translator_app:translate_into_sign' %}" class="btn-primary">
+                Open Text → Sign Translator &rarr;
+            </a>
+        </div>
+
+        <div class="cta-card">
+            <div class="cta-icon">📹</div>
+            <h3 class="cta-title">Translate Hand Signs into Text</h3>
+            <p class="cta-desc">
+                Turn on your camera to recognize ASL hand gestures live with sub-30ms latency, high-confidence filtering, and automatic sentence typing.
+            </p>
+            <a href="{% url 'translator_app:translate_into_text' %}" class="btn-primary">
+                Open Live Camera Translator &rarr;
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ASL Alphabet Reference Glossary -->
+<section class="content-section">
+    <div class="section-header">
+        <h2 class="section-title">Complete ASL Alphabet Reference (A–Z)</h2>
+        <p class="section-desc">Canonical skeletal sign configurations used by the offline computer vision engine.</p>
+    </div>
+
+    <div class="glossary-grid">
+        {% for item in alphabet_glossary %}
+        <div class="glossary-card">
+            <img src="{{ item.url }}" alt="ASL Sign for {{ item.letter }}" loading="lazy" class="glossary-img">
+            <div class="glossary-label">Letter {{ item.letter }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
